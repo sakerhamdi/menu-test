@@ -161,15 +161,20 @@ const CONFIG = {
    - id     : court, sans espace ni accent (lien direct ?plat=id et QR code)
    - modele : fichier .glb du plat en 3D. Laisser "" si pas encore de 3D.
    - photo  : image de la vignette (optionnel). Laisser "" pour afficher l'initiale.
+   - credit : auteur du modèle 3D s'il vient d'Internet (licence CC-BY), ex : "Burger par Myrtille (CC BY)"
    ===================================================================== */
 const PLATS = [
   { id: "pizza",      categorie: "Pizzas", nom: "Pizza bresaola & roquette", prix: 18,
     description: "Sauce tomate, mozzarella, viande de bœuf séchée, roquette fraîche.",
-    modele: "models/pizza.glb", photo: "images/pizza.webp" },
+    modele: "models/pizza.glb", photo: "images/pizza.webp", credit: "" },
 
   { id: "margherita", categorie: "Pizzas", nom: "Pizza margherita", prix: 13,
     description: "Sauce tomate, mozzarella, basilic, huile d'olive.",
     modele: "", photo: "" },
+
+  { id: "burger",     categorie: "Burgers", nom: "Burger maison & frites", prix: 16,
+    description: "Pain brioché, steak haché, salade, servi avec frites fraîches.",
+    modele: "models/burger.glb", photo: "images/burger.webp", credit: "" },
 
   { id: "fondant",    categorie: "Desserts", nom: "Fondant au chocolat", prix: 12.5,
     description: "Cœur coulant, crème fouettée, fruits rouges.",
@@ -208,6 +213,12 @@ if (CONFIG.nomRestaurant) { $("nomResto").textContent = CONFIG.nomRestaurant; $(
 $("titre").textContent = CONFIG.titre;
 $("intro").textContent = CONFIG.intro;
 $("piedDePage").textContent = CONFIG.piedDePage;
+const credits = PLATS.filter(p => p.credit).map(p => p.credit);
+if (credits.length) {
+  const c = el("div", "", "Modèles 3D : " + credits.join(" · "));
+  c.style.marginTop = "6px";
+  $("piedDePage").appendChild(c);
+}
 document.title = (CONFIG.nomRestaurant ? CONFIG.nomRestaurant + " — " : "") + CONFIG.titre;
 
 // Menu par catégories
