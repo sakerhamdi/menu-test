@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,113 +7,139 @@
 <title>Notre carte — Menu 3D</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<!-- model-viewer (Google, open source) : 3D + réalité augmentée (Android WebXR / Scene Viewer, iPhone Quick Look) -->
-<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --fond:#F7F3EE; --surface:#FFFFFF; --encre:#1F1C1A; --doux:#716961; --ligne:#ECE5DC; --pointille:#D9CEC1;
-    --accent:#B9472A; --accent-fonce:#963820; --accent-doux:#F6E7E0; --creme:#F1EAE1; --or:#C79A3B;
-    --rayon:20px; --ombre:0 1px 2px rgba(31,28,26,.04),0 8px 24px rgba(31,28,26,.06);
+    --accent:#B9472A; --accent-fonce:#963820; --accent-doux:#F6E7E0; --creme:#F1EAE1;
+    --rayon:20px; --ombre:0 1px 2px rgba(31,28,26,.05),0 4px 14px rgba(31,28,26,.05);
+    --titre:Fraunces,Georgia,serif; --texte:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
   }
+  html[lang="ar"]{ --titre:Tajawal,"Segoe UI",Tahoma,sans-serif; --texte:Tajawal,"Segoe UI",Tahoma,sans-serif; }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;scroll-padding-top:120px}
-  body{background:var(--fond);color:var(--encre);font-family:Inter,system-ui,-apple-system,sans-serif;
-       line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom)}
+  html{scroll-behavior:smooth;scroll-padding-top:140px}
+  body{background:var(--fond);color:var(--encre);font-family:var(--texte);line-height:1.5;
+       -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;padding-bottom:env(safe-area-inset-bottom)}
+  html[lang="ar"] body{line-height:1.6}
   body.lock{overflow:hidden}
   button,input{font:inherit;color:inherit}
-  .conteneur{max-width:720px;margin:0 auto;padding:0 18px}
+  .conteneur{max-width:720px;margin:0 auto;padding-inline:18px}
 
   /* ---------- En-tête ---------- */
-  .hero{padding:40px 0 6px}
-  .surtitre{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.09em;
-            text-transform:uppercase;color:var(--accent);background:var(--accent-doux);padding:6px 12px;border-radius:999px}
-  .surtitre svg{width:15px;height:15px}
-  .nom-resto{margin-top:16px;font-size:14px;font-weight:600;color:var(--doux);letter-spacing:.02em}
-  h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:46px;line-height:1.02;letter-spacing:-.025em;margin-top:10px}
-  .intro{color:var(--doux);font-size:15px;margin-top:10px;max-width:440px}
+  .hero{padding-top:22px}
+  .haut-page{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .surtitre{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:.08em;
+            text-transform:uppercase;color:var(--accent);background:var(--accent-doux);padding:6px 11px;border-radius:999px}
+  html[lang="ar"] .surtitre{letter-spacing:0;font-size:12px}
+  .surtitre svg{width:14px;height:14px;flex:none}
+  .langues{display:flex;background:var(--surface);border:1px solid var(--ligne);border-radius:999px;padding:3px;flex:none}
+  .langues button{border:none;background:none;border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--doux);font-family:Inter,Tajawal,sans-serif}
+  .langues button[aria-pressed="true"]{background:var(--encre);color:#fff}
+  .nom-resto{margin-top:20px;font-size:14px;font-weight:600;color:var(--doux)}
+  h1{font-family:var(--titre);font-weight:700;font-size:46px;line-height:1.05;letter-spacing:-.025em;margin-top:14px}
+  html[lang="ar"] h1{letter-spacing:0;font-size:42px;font-weight:800}
+  .intro{color:var(--doux);font-size:15px;margin-top:8px;max-width:460px}
 
   /* ---------- Vitrine 3D ---------- */
-  .vitrine{margin-top:4px}
+  .vitrine{padding-top:24px}
   .vitrine-titre{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
-  .vitrine-titre h2{font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:600;letter-spacing:-.01em}
+  .vitrine-titre h2{font-family:var(--titre);font-size:22px;font-weight:700;letter-spacing:-.01em}
   .vitrine-titre span{font-size:12.5px;color:var(--doux)}
-  .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 18px 10px;margin:0 -18px;scrollbar-width:none}
+  .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 18px 12px;margin:0 -18px;scrollbar-width:none}
   .rail::-webkit-scrollbar{display:none}
-  .vedette{flex:none;width:min(78%,300px);scroll-snap-align:start;background:var(--surface);border-radius:24px;
-           box-shadow:var(--ombre);overflow:hidden;cursor:pointer;border:none;text-align:left;transition:transform .15s}
+  .vedette{flex:none;width:min(74%,280px);scroll-snap-align:start;background:var(--surface);border-radius:24px;border:none;
+           box-shadow:var(--ombre);overflow:hidden;cursor:pointer;text-align:start;transition:transform .15s}
   .vedette:active{transform:scale(.98)}
-  .vedette-img{position:relative;height:190px;background:radial-gradient(circle at 50% 45%,#FFFFFF 0%,var(--creme) 75%) center;}
+  .vedette-img{position:relative;height:176px;background:radial-gradient(circle at 50% 45%,#FFFFFF 0%,var(--creme) 75%)}
   .vedette-img img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:contain}
-  .pastille3d{position:absolute;top:12px;left:12px;display:inline-flex;align-items:center;gap:5px;background:var(--encre);color:#fff;
-              font-size:11px;font-weight:700;letter-spacing:.05em;padding:5px 9px;border-radius:999px}
+  .pastille3d{position:absolute;top:12px;inset-inline-start:12px;display:inline-flex;align-items:center;gap:5px;background:var(--encre);color:#fff;
+              font:700 11px Inter,sans-serif;letter-spacing:.05em;padding:5px 9px;border-radius:999px}
   .pastille3d svg{width:12px;height:12px}
-  .vedette-txt{padding:14px 16px 16px}
+  .vedette-txt{padding:13px 16px 15px}
   .vedette-txt .ligne{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-  .vedette-txt b{font-size:16px;font-weight:600;line-height:1.3}
-  .vedette-txt .prix{color:var(--accent);font-weight:700;white-space:nowrap}
-  .vedette-cta{margin-top:10px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--accent-fonce)}
+  .vedette-txt b{font-size:15.5px;font-weight:700;line-height:1.3}
+  .vedette-txt .prix{color:var(--accent)}
+  .vedette-cta{margin-top:8px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--accent-fonce)}
   .vedette-cta svg{width:16px;height:16px}
-  .etapes{display:flex;gap:6px;margin-top:4px;overflow-x:auto;scrollbar-width:none}
+  .etapes{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
   .etapes::-webkit-scrollbar{display:none}
   .etape{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--doux);background:var(--surface);
-         border:1px solid var(--ligne);border-radius:999px;padding:4px 9px 4px 4px;white-space:nowrap}
-  .etape b{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--accent);color:#fff;font-size:10.5px}
+         border:1px solid var(--ligne);border-radius:999px;padding:4px 9px 4px 4px;padding-inline:4px 9px;white-space:nowrap}
+  .etape b{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--accent);color:#fff;font:700 10.5px Inter,sans-serif}
+
+  /* ---------- Familles ---------- */
+  .familles{padding-top:22px}
+  .familles-rang{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .famille{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--encre);
+           background:var(--surface);border-radius:16px;padding:12px 4px 10px;box-shadow:var(--ombre);text-align:center;transition:transform .15s}
+  .famille:active{transform:scale(.96)}
+  .famille-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--accent-doux);color:var(--accent)}
+  .famille-ic svg{width:22px;height:22px}
+  .famille b{font-size:12px;font-weight:700;line-height:1.2}
 
   /* ---------- Recherche + catégories (collant) ---------- */
-  .barre{position:sticky;top:0;z-index:5;background:rgba(247,243,238,.92);backdrop-filter:blur(12px);
-         -webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ligne);margin-top:22px}
-  .recherche{position:relative;padding-top:12px}
-  .recherche svg{position:absolute;left:14px;top:50%;transform:translateY(-15%);width:18px;height:18px;color:var(--doux)}
+  .barre{position:sticky;top:0;z-index:5;background:var(--fond);border-bottom:1px solid var(--ligne);margin-top:18px}
+  .recherche{position:relative;display:block;padding-top:12px}
+  .recherche svg{position:absolute;inset-inline-start:14px;bottom:13px;width:18px;height:18px;color:var(--doux)}
   .recherche input{width:100%;border:1px solid var(--ligne);background:var(--surface);border-radius:14px;
-                   padding:11px 14px 11px 42px;font-size:15px;outline:none}
+                   padding:11px 14px;padding-inline-start:42px;font-size:15px;outline:none;-webkit-appearance:none}
   .recherche input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-doux)}
   .cats{display:flex;gap:8px;overflow-x:auto;padding:10px 18px 12px;margin:0 -18px;scrollbar-width:none}
   .cats::-webkit-scrollbar{display:none}
   .cats a{flex:none;color:var(--encre);text-decoration:none;font-size:13.5px;font-weight:500;padding:7px 14px;
-          border-radius:999px;background:var(--surface);border:1px solid var(--ligne);transition:all .2s}
+          border-radius:999px;background:var(--surface);border:1px solid var(--ligne)}
   .cats a.actif{background:var(--encre);border-color:var(--encre);color:#fff}
 
-  /* ---------- Sections ---------- */
+  /* ---------- Menu ---------- */
   main.conteneur{padding-bottom:10px}
-  section{padding-top:26px}
-  .sec-tete{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
-  h2.sec{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:27px;letter-spacing:-.015em}
+  .groupe{display:flex;align-items:center;gap:12px;padding-top:38px}
+  .groupe-ic{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:14px;background:var(--encre);color:#fff}
+  .groupe-ic svg{width:24px;height:24px}
+  .groupe h2{font-family:var(--titre);font-weight:700;font-size:31px;letter-spacing:-.02em;white-space:nowrap}
+  html[lang="ar"] .groupe h2{letter-spacing:0;font-weight:800}
+  .groupe-trait{flex:1;height:2px;background:linear-gradient(to right,var(--pointille),transparent)}
+  html[dir="rtl"] .groupe-trait{background:linear-gradient(to left,var(--pointille),transparent)}
+  section.cat{padding-top:20px}
+  .sec-tete{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+  h3.sec{font-family:var(--titre);font-weight:700;font-size:21px;letter-spacing:-.01em}
+  html[lang="ar"] h3.sec{letter-spacing:0}
   .compte{font-size:12.5px;color:var(--doux)}
-  .bloc{background:var(--surface);border-radius:var(--rayon);box-shadow:var(--ombre);padding:4px 18px}
+  .bloc{background:var(--surface);border-radius:var(--rayon);box-shadow:var(--ombre);padding:2px 18px}
 
-  /* Carte riche (plat en 3D) */
   .riche{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--ligne);cursor:pointer}
-  .riche .img{position:relative;flex:none;width:104px;height:104px;border-radius:16px;
+  .riche .img{position:relative;flex:none;width:100px;height:100px;border-radius:16px;
               background:radial-gradient(circle at 50% 45%,#FFFFFF 0%,var(--creme) 80%)}
   .riche .img img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain}
-  .riche .pastille3d{top:6px;left:6px;padding:3px 7px;font-size:10px}
+  .riche .pastille3d{top:6px;inset-inline-start:6px;padding:3px 7px;font-size:10px}
   .riche .corps{flex:1;min-width:0}
   .riche-bas{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
   .riche-bas .prix{color:var(--accent);font-size:16px}
-  .btn3d{display:inline-flex;align-items:center;gap:6px;border:none;border-radius:999px;
-         background:var(--accent);color:#fff;padding:7px 13px;font-size:12.5px;font-weight:600;cursor:pointer}
+  .btn3d{display:inline-flex;align-items:center;gap:6px;border:none;border-radius:999px;background:var(--accent);color:#fff;
+         padding:7px 13px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
   .btn3d svg{width:14px;height:14px}
 
-  /* Ligne simple */
-  .item{padding:14px 0;border-bottom:1px solid var(--ligne)}
+  .item{padding:13px 0;border-bottom:1px solid var(--ligne)}
   .bloc > :last-child{border-bottom:none}
   .haut{display:flex;align-items:baseline;gap:8px}
   .nom{font-weight:600;font-size:15.5px;line-height:1.35}
   .points{flex:1;min-width:14px;border-bottom:2px dotted var(--pointille);transform:translateY(-4px)}
-  .prix{flex:none;font-weight:700;font-size:15px;white-space:nowrap}
-  .prix small{font-weight:500;font-size:11px;color:var(--doux);margin-left:2px}
-  .prix .des{font-weight:500;font-size:12px;color:var(--doux);margin-right:3px}
-  .desc{color:var(--doux);font-size:13.5px;margin-top:3px}
+  .prix{flex:none;font-weight:700;font-size:15px;white-space:nowrap;font-family:Inter,Tajawal,sans-serif;unicode-bidi:isolate}
+  .prix small{font-weight:500;font-size:11px;color:var(--doux);margin-inline-start:3px}
+  .prix .des{font-weight:500;font-size:12px;color:var(--doux);margin-inline-end:4px}
+  .desc{color:var(--doux);font-size:13.5px;margin-top:2px}
   .options{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
   .opt{font-size:12px;color:var(--accent-fonce);background:var(--accent-doux);border-radius:8px;padding:3px 8px}
-  .opt b{font-weight:700;margin-left:4px}
-  .tag{display:inline-flex;align-items:center;font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;
-       border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:2px}
+  .opt b{font-weight:700;margin-inline-start:4px;font-family:Inter,Tajawal,sans-serif}
+  .tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;
+       border-radius:6px;padding:1px 6px;margin-inline-start:6px;vertical-align:2px}
+  html[lang="ar"] .tag{letter-spacing:0;font-size:11px}
   .tag.populaire{background:#FBF1DC;color:#8A6416}
   .tag.nouveau{background:#E3F1E7;color:#2F6B43}
   .tag.epice{background:#FBE3DD;color:#A2341C}
   .tag.vege{background:#E8F0DC;color:#4B6A1F}
+  section.compact .item{padding:10px 0}
+  section.compact .nom{font-size:15px}
   .vide{display:none;text-align:center;color:var(--doux);padding:40px 10px}
 
   /* ---------- Pied de page ---------- */
@@ -121,74 +147,90 @@
   .infos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .info{background:var(--surface);border-radius:16px;padding:14px;box-shadow:var(--ombre)}
   .info span{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--doux)}
+  html[lang="ar"] .info span{letter-spacing:0;font-size:12.5px}
   .info p{font-size:14px;font-weight:500;margin-top:3px}
-  .mentions{text-align:center;color:var(--doux);font-size:12px;margin-top:22px;line-height:1.7}
+  .mentions{text-align:center;color:var(--doux);font-size:12px;margin-top:22px;line-height:1.8}
 
   /* ---------- Visionneuse 3D / AR ---------- */
-  .voile{position:fixed;inset:0;z-index:20;background:rgba(31,28,26,.45);display:flex;align-items:flex-end;justify-content:center}
+  .voile{position:fixed;inset:0;z-index:20;background:rgba(31,28,26,.5);display:flex;align-items:flex-end;justify-content:center}
   .voile[hidden]{display:none}
   .feuille{position:relative;width:100%;max-width:720px;background:var(--surface);border-radius:26px 26px 0 0;
-           overflow:hidden;animation:monte .3s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom)}
+           overflow:hidden;animation:monte .28s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom)}
   @keyframes monte{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
   .poignee{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:40px;height:5px;border-radius:3px;background:rgba(31,28,26,.18);z-index:3}
-  .fermer{position:absolute;top:14px;right:14px;z-index:3;width:38px;height:38px;border-radius:50%;border:none;
-          background:rgba(255,255,255,.92);box-shadow:var(--ombre);font-size:22px;line-height:1;cursor:pointer}
-  model-viewer{width:100%;height:min(56vh,440px);background:radial-gradient(circle at 50% 42%,#FFFFFF 0%,var(--creme) 72%);
-               --poster-color:transparent;--progress-bar-color:transparent}
+  .fermer{position:absolute;top:14px;inset-inline-end:14px;z-index:4;width:40px;height:40px;border-radius:50%;border:none;
+          background:rgba(255,255,255,.95);box-shadow:var(--ombre);font-size:22px;line-height:1;cursor:pointer}
+  .scene{position:relative;height:min(56vh,440px);background:radial-gradient(circle at 50% 42%,#FFFFFF 0%,var(--creme) 72%)}
+  model-viewer{display:block;width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:transparent}
+  .attente{position:absolute;inset:0;display:grid;place-items:center;z-index:2;pointer-events:none;transition:opacity .3s}
+  .attente.cache{opacity:0}
+  .attente img{width:62%;max-width:300px;opacity:.55;filter:blur(1px)}
+  .attente span{position:absolute;bottom:22px;font-size:13px;font-weight:600;color:var(--doux);display:flex;align-items:center;gap:8px}
+  .roue{width:16px;height:16px;border-radius:50%;border:2px solid var(--pointille);border-top-color:var(--accent);animation:tourne .8s linear infinite}
+  @keyframes tourne{to{transform:rotate(360deg)}}
   .ar-btn{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;
-          border:none;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;font-size:15px;
+          border:none;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;font-size:15px;
           padding:13px 20px;box-shadow:0 8px 24px rgba(185,71,42,.35);cursor:pointer;white-space:nowrap}
   .ar-btn svg{width:18px;height:18px}
-  .progression{position:absolute;left:0;right:0;top:0;height:3px}
+  .progression{position:absolute;left:0;right:0;top:0;height:3px;z-index:3}
   .progression .barre{height:100%;width:0;background:var(--accent);transition:width .2s}
   .progression.fini{opacity:0;transition:opacity .4s}
-  .fiche{padding:18px 22px 26px}
-  .fiche .haut .nom{font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:600;letter-spacing:-.01em}
+  .fiche{padding:18px 22px 24px}
+  .fiche .nom{font-family:var(--titre);font-size:23px;font-weight:700;letter-spacing:-.01em}
+  html[lang="ar"] .fiche .nom{letter-spacing:0}
   .fiche .prix{font-size:18px;color:var(--accent)}
   .note{display:flex;gap:10px;margin-top:12px;font-size:13px;color:var(--doux);background:var(--fond);border-radius:12px;padding:10px 12px}
   .note svg{flex:none;width:18px;height:18px;margin-top:1px;color:var(--accent)}
 
-  @media (min-width:640px){ h1{font-size:56px} .vedette{width:300px} }
+  @media (min-width:640px){ h1{font-size:56px} .vedette{width:280px} .famille b{font-size:13px} }
+  @media (max-width:370px){ .familles-rang{gap:6px} .famille b{font-size:11px} .famille-ic{width:34px;height:34px} .etapes{gap:4px} .etape{font-size:11px;padding-inline:3px 7px} }
 </style>
 </head>
 <body>
 
 <div class="conteneur">
   <header class="hero">
-    <span class="surtitre">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>
-      Menu 3D · Réalité augmentée
-    </span>
+    <div class="haut-page">
+      <span class="surtitre">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>
+        <span data-t="surtitre"></span>
+      </span>
+      <div class="langues" role="group" aria-label="Langue">
+        <button type="button" data-lang="fr">FR</button>
+        <button type="button" data-lang="ar">ع</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
     <div class="nom-resto" id="nomResto" hidden></div>
-    <h1 id="titre"></h1>
-    <p class="intro" id="intro"></p>
+    <h1 data-t="titre"></h1>
+    <p class="intro" data-t="intro"></p>
   </header>
 
-  <!-- Vitrine : les plats en 3D -->
   <section class="vitrine" id="vitrine">
-    <div class="vitrine-titre"><h2>À voir en 3D</h2><span>Glissez →</span></div>
+    <div class="vitrine-titre"><h2 data-t="vitrine"></h2><span data-t="glissez"></span></div>
     <div class="rail" id="rail"></div>
     <div class="etapes">
-      <span class="etape"><b>1</b>Touchez</span>
-      <span class="etape"><b>2</b>Tournez en 3D</span>
-      <span class="etape"><b>3</b>Posez sur la table</span>
+      <span class="etape"><b>1</b><span data-t="etape1"></span></span>
+      <span class="etape"><b>2</b><span data-t="etape2"></span></span>
+      <span class="etape"><b>3</b><span data-t="etape3"></span></span>
     </div>
   </section>
+
+  <nav class="familles" id="familles"><div class="familles-rang" id="famillesRang"></div></nav>
 </div>
 
-<!-- Recherche + catégories -->
 <div class="barre">
   <div class="conteneur">
     <label class="recherche">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="recherche" type="search" placeholder="Rechercher un plat, une boisson…" autocomplete="off">
+      <input id="recherche" type="search" autocomplete="off" enterkeyhint="search">
     </label>
     <nav class="cats" id="categories"></nav>
   </div>
 </div>
 
 <main class="conteneur" id="menu"></main>
-<p class="conteneur vide" id="vide">Aucun résultat. Essayez un autre mot.</p>
+<p class="conteneur vide" id="vide" data-t="vide"></p>
 
 <footer class="conteneur">
   <div class="infos" id="infos"></div>
@@ -199,20 +241,23 @@
 <div class="voile" id="voile" hidden>
   <div class="feuille" role="dialog" aria-modal="true" aria-labelledby="vNom">
     <span class="poignee"></span>
-    <button class="fermer" id="fermer" aria-label="Fermer">×</button>
-    <model-viewer id="mv"
-      ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor"
-      camera-controls touch-action="pan-y" auto-rotate rotation-per-second="18deg"
-      camera-orbit="30deg 62deg auto" shadow-intensity="1" shadow-softness="0.9"
-      environment-image="neutral" exposure="1.05" loading="eager" interaction-prompt="auto">
-      <button slot="ar-button" class="ar-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M12 7 7.5 9.5v5L12 17l4.5-2.5v-5z"/></svg>
-        Voir sur ma table
-      </button>
-      <div slot="progress-bar" class="progression" id="progression"><div class="barre" id="barre"></div></div>
-    </model-viewer>
+    <button class="fermer" id="fermer" aria-label="×">×</button>
+    <div class="scene">
+      <div class="attente" id="attente"><img id="attenteImg" alt=""><span><i class="roue"></i><em data-t="chargement" style="font-style:normal"></em></span></div>
+      <model-viewer id="mv"
+        ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor"
+        camera-controls touch-action="pan-y" auto-rotate rotation-per-second="18deg"
+        camera-orbit="30deg 62deg auto" shadow-intensity="1" shadow-softness="0.9"
+        environment-image="neutral" exposure="1.05" interaction-prompt="auto">
+        <button slot="ar-button" class="ar-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M12 7 7.5 9.5v5L12 17l4.5-2.5v-5z"/></svg>
+          <span data-t="surTable"></span>
+        </button>
+        <div slot="progress-bar" class="progression" id="progression"><div class="barre" id="barre"></div></div>
+      </model-viewer>
+    </div>
     <div class="fiche">
-      <div class="haut"><span class="nom" id="vNom"></span><span class="points"></span><span class="prix" id="vPrix"></span></div>
+      <div class="haut"><span class="nom" id="vNom"></span><span class="points"></span><span id="vPrix"></span></div>
       <p class="desc" id="vDesc"></p>
       <div class="note">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
@@ -224,313 +269,507 @@
 
 <script>
 /* =====================================================================
-   1) RÉGLAGES — à adapter pour chaque restaurant
+   1) RÉGLAGES DU RESTAURANT — à adapter pour chaque client
    ===================================================================== */
 const CONFIG = {
-  nomRestaurant: "",   // ex : "Café Central" — laisser "" pour ne rien afficher
-  titre: "Notre carte",
-  intro: "Toute notre carte, et nos plats signature en 3D : posez-les sur votre table avant de commander.",
-  devise: "DT",
-  infos: [             // petites cases en bas de page — supprimer une ligne pour la cacher
-    { titre: "Horaires", texte: "Tous les jours · 7h – 23h" },
-    { titre: "Wi-Fi",    texte: "Code auprès du serveur" }
-  ],
-  mentions: "Prix en dinars tunisiens (DT), taxes comprises."
+  nomRestaurant: "",        // ex : "Café Central" — laisser "" pour ne rien afficher
+  langueParDefaut: "auto",  // "auto" (langue du téléphone), "fr", "ar" ou "en"
+  infos: [                  // cases en bas de page — supprimer une ligne pour la cacher
+    { titre: { fr: "Horaires", ar: "أوقات العمل", en: "Opening hours" },
+      texte: { fr: "Tous les jours · 7h – 23h", ar: "كل يوم · 7:00 – 23:00", en: "Every day · 7am – 11pm" } },
+    { titre: { fr: "Wi-Fi", ar: "واي فاي", en: "Wi-Fi" },
+      texte: { fr: "Code auprès du serveur", ar: "اطلب الرمز من النادل", en: "Ask your server for the code" } }
+  ]
 };
 
-/* Ordre des catégories dans le menu */
-const CATEGORIES = [
-  "Boissons chaudes", "Boissons fraîches", "Petit-déjeuner", "Entrées & salades",
-  "Pizzas", "Burgers", "Sandwichs", "Plats", "Desserts"
+/* =====================================================================
+   2) STRUCTURE DE LA CARTE : familles → catégories (dans l'ordre)
+   ===================================================================== */
+const GROUPES = [
+  { cle: "matin",    icone: "matin",   nom: { fr: "Petit-déjeuner", ar: "الفطور", en: "Breakfast" }, cats: ["petitdej"] },
+  { cle: "entrees",  icone: "entree",  nom: { fr: "Entrées", ar: "المقبلات", en: "Starters" }, cats: ["soupes", "salades", "partager"] },
+  { cle: "plats",    icone: "plat",    nom: { fr: "Plats", ar: "الأطباق", en: "Mains" },
+    cats: ["pizzas", "burgers", "sandwichs", "pates", "viandes", "poissons", "tunisien", "accomp", "enfant"] },
+  { cle: "desserts", icone: "dessert", nom: { fr: "Desserts", ar: "الحلويات", en: "Desserts" }, cats: ["gateaux", "crepes", "glaces"] },
+  { cle: "boissons", icone: "boisson", nom: { fr: "Boissons", ar: "المشروبات", en: "Drinks" }, cats: ["chaudes", "jus", "fraiches"], compact: true }
 ];
 
+const CATS = {
+  petitdej:  { fr: "Petit-déjeuner", ar: "الفطور", en: "Breakfast" },
+  soupes:    { fr: "Soupes", ar: "الشوربات", en: "Soups" },
+  salades:   { fr: "Salades", ar: "السلطات", en: "Salads" },
+  partager:  { fr: "À partager", ar: "للمشاركة", en: "To share" },
+  pizzas:    { fr: "Pizzas", ar: "البيتزا", en: "Pizzas" },
+  burgers:   { fr: "Burgers", ar: "البرغر", en: "Burgers" },
+  sandwichs: { fr: "Sandwichs & tacos", ar: "ساندويتشات وتاكوس", en: "Sandwiches & tacos" },
+  pates:     { fr: "Pâtes", ar: "المعكرونة", en: "Pasta" },
+  viandes:   { fr: "Viandes & grillades", ar: "لحوم ومشاوي", en: "Meat & grills" },
+  poissons:  { fr: "Poissons", ar: "الأسماك", en: "Fish & seafood" },
+  tunisien:  { fr: "Spécialités tunisiennes", ar: "أكلات تونسية", en: "Tunisian specialties" },
+  accomp:    { fr: "Accompagnements", ar: "أطباق جانبية", en: "Sides" },
+  enfant:    { fr: "Menu enfant", ar: "منيو الأطفال", en: "Kids menu" },
+  gateaux:   { fr: "Desserts maison", ar: "حلويات الدار", en: "House desserts" },
+  crepes:    { fr: "Crêpes & gaufres", ar: "كريب وغوفر", en: "Crêpes & waffles" },
+  glaces:    { fr: "Glaces", ar: "المثلجات", en: "Ice cream" },
+  chaudes:   { fr: "Boissons chaudes", ar: "مشروبات ساخنة", en: "Hot drinks" },
+  jus:       { fr: "Jus & cocktails", ar: "عصائر وكوكتيلات", en: "Juices & mocktails" },
+  fraiches:  { fr: "Boissons fraîches", ar: "مشروبات باردة", en: "Cold drinks" }
+};
+
+/* Tailles / formats utilisés dans les prix à plusieurs choix */
+const TAILLES = {
+  nature: { fr: "Nature", ar: "عادية", en: "Plain" }, fromage: { fr: "Fromage", ar: "بالجبن", en: "Cheese" }, thon: { fr: "Thon", ar: "بالتن", en: "Tuna" },
+  p6: { fr: "6 pièces", ar: "6 قطع", en: "6 pieces" }, p9: { fr: "9 pièces", ar: "9 قطع", en: "9 pieces" },
+  M: { fr: "M", ar: "وسط", en: "M" }, L: { fr: "L", ar: "كبير", en: "L" },
+  portion: { fr: "Portion", ar: "صحن", en: "Regular" }, grande: { fr: "Grande", ar: "كبير", en: "Large" },
+  b2: { fr: "2 boules", ar: "كورتان", en: "2 scoops" }, b3: { fr: "3 boules", ar: "3 كور", en: "3 scoops" },
+  cl50: { fr: "50 cl", ar: "50 صل", en: "50 cl" }, l1: { fr: "1 L", ar: "1 لتر", en: "1 L" }
+};
+
 /* =====================================================================
-   2) LA CARTE — une ligne par produit
-   - prix     : un nombre (ex : 12.5)  OU  des tailles : [["50 cl", 1.5], ["1 L", 2.5]]
-   - options  : choix proposés, ex : "Vanille · Chocolat · Fraise"
-   - tags     : "populaire", "nouveau", "epice", "vege"
-   - modele   : fichier .glb pour la 3D (laisser vide si pas de 3D) — photo : vignette du plat 3D
-   - credit   : auteur du modèle 3D s'il vient d'Internet (licence CC-BY)
+   3) LA CARTE — un produit par ligne
+   fr / ar / en : [nom, description, options]   (description et options facultatives)
+   prix   : un nombre (12.5) ou plusieurs formats : [["cl50", 1.5], ["l1", 2.5]]  (voir TAILLES)
+   tags   : "populaire", "nouveau", "epice", "vege"
+   Plat en 3D : ajouter au début  id: "...", modele: "models/xxx.glb", photo: "images/xxx.webp",
+   et credit: "Nom du modèle par Auteur (CC BY)" si le modèle vient d'Internet.
    ===================================================================== */
 const PLATS = [
-  // ---- Boissons chaudes
-  { categorie: "Boissons chaudes", nom: "Express", prix: 2.2, description: "Café serré, servi en tasse." },
-  { categorie: "Boissons chaudes", nom: "Capucin", prix: 2.5, description: "Express avec une touche de lait mousseux." },
-  { categorie: "Boissons chaudes", nom: "Direct", prix: 2.8, description: "Café au lait servi en verre.", tags: ["populaire"] },
-  { categorie: "Boissons chaudes", nom: "Café crème", prix: 3.5, description: "Express allongé et lait chaud." },
-  { categorie: "Boissons chaudes", nom: "Américain", prix: 3.5, description: "Express allongé à l'eau chaude." },
-  { categorie: "Boissons chaudes", nom: "Café turc", prix: 3, description: "Préparé à l'ancienne, au zezwa." },
-  { categorie: "Boissons chaudes", nom: "Cappuccino", prix: 5, description: "Double express, lait mousseux, cacao." },
-  { categorie: "Boissons chaudes", nom: "Latte macchiato", prix: 6, description: "Lait chaud, mousse onctueuse et express.", options: "Nature · Caramel · Vanille · Noisette" },
-  { categorie: "Boissons chaudes", nom: "Thé à la menthe", prix: 2, description: "Thé vert infusé à la menthe fraîche." },
-  { categorie: "Boissons chaudes", nom: "Thé aux pignons", prix: 6, description: "Thé à la menthe, pignons grillés.", tags: ["populaire"] },
-  { categorie: "Boissons chaudes", nom: "Chocolat chaud", prix: 5.5, description: "Chocolat fondu, lait entier, chantilly." },
+  // ===================== PETIT-DÉJEUNER =====================
+  { cat: "petitdej", prix: 12, tags: ["populaire"],
+    fr: ["Formule petit-déjeuner", "Boisson chaude, jus d'orange, croissant, pain, beurre et confiture."],
+    ar: ["فطور كامل", "مشروب ساخن، عصير برتقال، كرواسون، خبز، زبدة ومعجون."],
+    en: ["Breakfast set", "Hot drink, orange juice, croissant, bread, butter and jam."] },
+  { cat: "petitdej", prix: 10,
+    fr: ["Petit-déjeuner tunisien", "Huile d'olive, olives, fromage, œuf dur, pain tabouna."],
+    ar: ["فطور تونسي", "زيت زيتون، زيتون، جبن، بيض مسلوق، خبز طابونة."],
+    en: ["Tunisian breakfast", "Olive oil, olives, cheese, boiled egg, tabouna bread."] },
+  { cat: "petitdej", prix: [["nature", 6], ["fromage", 7.5], ["thon", 8]],
+    fr: ["Omelette", "Servie avec pain et salade."], ar: ["أومليت", "تُقدَّم مع الخبز والسلطة."], en: ["Omelette", "Served with bread and salad."] },
+  { cat: "petitdej", prix: 2.5, fr: ["Croissant", "Pur beurre."], ar: ["كرواسون", "بالزبدة الخالصة."], en: ["Croissant", "Pure butter."] },
+  { cat: "petitdej", prix: 3, fr: ["Pain au chocolat", "Pur beurre."], ar: ["خبز بالشكلاطة", "بالزبدة الخالصة."], en: ["Pain au chocolat", "Pure butter."] },
+  { cat: "petitdej", prix: 2, fr: ["Bambalouni", "Beignet tunisien au sucre, servi chaud."], ar: ["بمبلوني", "فطيرة تونسية بالسكر، تُقدَّم ساخنة."], en: ["Bambalouni", "Tunisian sugar doughnut, served warm."] },
 
-  // ---- Boissons fraîches
-  { categorie: "Boissons fraîches", nom: "Citronnade maison", prix: 4.5, description: "Citron pressé, menthe, glace pilée.", tags: ["populaire"] },
-  { categorie: "Boissons fraîches", nom: "Jus d'orange pressé", prix: 5.5, description: "Oranges pressées à la minute." },
-  { categorie: "Boissons fraîches", nom: "Jus de fraise", prix: 6.5, description: "Fraises fraîches mixées." },
-  { categorie: "Boissons fraîches", nom: "Cocktail de fruits", prix: 7.5, description: "Banane, fraise, orange et lait." },
-  { categorie: "Boissons fraîches", nom: "Milkshake", prix: 8.5, description: "Glace, lait entier et chantilly.", options: "Vanille · Chocolat · Fraise · Biscuit" },
-  { categorie: "Boissons fraîches", nom: "Smoothie", prix: 9, description: "Fruits frais mixés, sans sucre ajouté.", options: "Mangue-passion · Fruits rouges · Banane-dattes", tags: ["nouveau"] },
-  { categorie: "Boissons fraîches", nom: "Mojito sans alcool", prix: 8, description: "Citron vert, menthe fraîche, eau gazeuse.", options: "Classique · Fraise · Passion" },
-  { categorie: "Boissons fraîches", nom: "Ice coffee", prix: 7, description: "Express, lait froid, glaçons.", options: "Nature · Caramel · Vanille" },
-  { categorie: "Boissons fraîches", nom: "Frappé", prix: 8, description: "Café glacé mixé, chantilly." },
-  { categorie: "Boissons fraîches", nom: "Soda", prix: 3.5, description: "Canette 33 cl, au choix." },
-  { categorie: "Boissons fraîches", nom: "Eau minérale", prix: [["50 cl", 1.5], ["1 L", 2.5]], description: "Plate." },
-  { categorie: "Boissons fraîches", nom: "Eau gazeuse", prix: 3, description: "Bouteille 50 cl." },
+  // ===================== ENTRÉES =====================
+  { cat: "soupes", prix: 6, fr: ["Chorba frik", "Soupe tunisienne à l'agneau et au blé vert concassé."], ar: ["شربة فريك", "شربة تونسية بلحم العلوش والفريك."], en: ["Chorba frik", "Tunisian lamb and cracked green-wheat soup."] },
+  { cat: "soupes", prix: 5, tags: ["vege"], fr: ["Soupe de légumes", "Légumes de saison."], ar: ["شربة خضر", "خضر الموسم."], en: ["Vegetable soup", "Seasonal vegetables."] },
+  { cat: "salades", prix: 7, fr: ["Salade tunisienne", "Tomate, concombre, oignon, thon, œuf, olives."], ar: ["سلطة تونسية", "طماطم، فقوس، بصل، تن، بيض، زيتون."], en: ["Tunisian salad", "Tomato, cucumber, onion, tuna, egg, olives."] },
+  { cat: "salades", prix: 7.5, tags: ["epice"], fr: ["Salade méchouia", "Poivrons et tomates grillés, thon, œuf."], ar: ["سلطة مشوية", "فلفل وطماطم مشويان، تن، بيض."], en: ["Mechouia salad", "Grilled peppers and tomatoes, tuna, egg."] },
+  { cat: "salades", prix: 14, tags: ["populaire"], fr: ["Salade César", "Poulet pané, laitue, croûtons, parmesan, sauce César."], ar: ["سلطة سيزار", "دجاج بانيه، خس، خبز محمّص، بارميزان، صلصة سيزار."], en: ["Caesar salad", "Breaded chicken, lettuce, croutons, parmesan, Caesar dressing."] },
+  { cat: "salades", prix: 12, fr: ["Salade niçoise", "Thon, œuf, pomme de terre, haricots verts, olives."], ar: ["سلطة نيسواز", "تن، بيض، بطاطا، لوبيا خضراء، زيتون."], en: ["Niçoise salad", "Tuna, egg, potato, green beans, olives."] },
+  { cat: "partager", prix: 4, tags: ["populaire"], fr: ["Brik à l'œuf", "Feuille de malsouka croustillante, œuf coulant, thon, persil."], ar: ["بريك بالعظم", "ورقة ملسوقة مقرمشة، بيض، تن، معدنوس."], en: ["Egg brik", "Crispy malsouka pastry, runny egg, tuna, parsley."] },
+  { cat: "partager", prix: 10, tags: ["epice"], fr: ["Ailes de poulet", "6 pièces marinées et grillées.", "Épicées · Barbecue"], ar: ["أجنحة دجاج", "6 قطع متبّلة ومشوية.", "حارة · باربكيو"], en: ["Chicken wings", "6 marinated, grilled pieces.", "Spicy · Barbecue"] },
+  { cat: "partager", prix: [["p6", 8], ["p9", 11]], fr: ["Nuggets de poulet", "Avec sauce au choix."], ar: ["ناغتس دجاج", "مع صلصة حسب الاختيار."], en: ["Chicken nuggets", "With a dipping sauce of your choice."] },
 
-  // ---- Petit-déjeuner
-  { categorie: "Petit-déjeuner", nom: "Formule petit-déjeuner", prix: 12, description: "Boisson chaude, jus d'orange, croissant, pain, beurre et confiture.", tags: ["populaire"] },
-  { categorie: "Petit-déjeuner", nom: "Omelette", prix: [["Nature", 6], ["Fromage", 7.5], ["Thon", 8]], description: "Servie avec pain et salade." },
-  { categorie: "Petit-déjeuner", nom: "Croissant", prix: 2.5, description: "Pur beurre." },
-  { categorie: "Petit-déjeuner", nom: "Pain au chocolat", prix: 3, description: "Pur beurre." },
-  { categorie: "Petit-déjeuner", nom: "Bambalouni", prix: 2, description: "Beignet tunisien au sucre, servi chaud." },
+  // ===================== PLATS =====================
+  { id: "pizza", modele: "models/pizza.glb", photo: "images/pizza.webp", credit: "",
+    cat: "pizzas", prix: 18, tags: ["nouveau"],
+    fr: ["Pizza bresaola & roquette", "Sauce tomate, mozzarella, viande de bœuf séchée, roquette fraîche."],
+    ar: ["بيتزا بريزاولا وجرجير", "صلصة طماطم، موزاريلا، لحم بقري مجفّف، جرجير طازج."],
+    en: ["Bresaola & rocket pizza", "Tomato sauce, mozzarella, air-dried beef, fresh rocket."] },
+  { cat: "pizzas", prix: 13, tags: ["vege"], fr: ["Margherita", "Sauce tomate, mozzarella, basilic."], ar: ["مارغريتا", "صلصة طماطم، موزاريلا، حبق."], en: ["Margherita", "Tomato sauce, mozzarella, basil."] },
+  { cat: "pizzas", prix: 15, tags: ["populaire"], fr: ["Neptune", "Thon, olives, oignons, mozzarella."], ar: ["نبتون", "تن، زيتون، بصل، موزاريلا."], en: ["Neptune", "Tuna, olives, onion, mozzarella."] },
+  { cat: "pizzas", prix: 14, tags: ["vege"], fr: ["Végétarienne", "Poivrons, champignons, olives, oignons, mozzarella."], ar: ["نباتية", "فلفل، فقاع، زيتون، بصل، موزاريلا."], en: ["Vegetarian", "Peppers, mushrooms, olives, onion, mozzarella."] },
+  { cat: "pizzas", prix: 16, fr: ["Poulet", "Poulet mariné, poivrons, champignons, mozzarella."], ar: ["بيتزا دجاج", "دجاج متبّل، فلفل، فقاع، موزاريلا."], en: ["Chicken", "Marinated chicken, peppers, mushrooms, mozzarella."] },
+  { cat: "pizzas", prix: 17, tags: ["epice"], fr: ["Merguez & harissa", "Merguez, poivrons, œuf, harissa maison."], ar: ["مرقاز وهريسة", "مرقاز، فلفل، بيض، هريسة الدار."], en: ["Merguez & harissa", "Merguez sausage, peppers, egg, homemade harissa."] },
+  { cat: "pizzas", prix: 18, fr: ["Quatre fromages", "Mozzarella, emmental, gorgonzola, parmesan."], ar: ["أربعة أجبان", "موزاريلا، إمنتال، غورغونزولا، بارميزان."], en: ["Four cheese", "Mozzarella, emmental, gorgonzola, parmesan."] },
+  { cat: "pizzas", prix: 24, fr: ["Fruits de mer", "Crevettes, calamars, moules, ail et persil."], ar: ["ثمار البحر", "قمبري، كلمار، بلح البحر، ثوم ومعدنوس."], en: ["Seafood", "Shrimp, squid, mussels, garlic and parsley."] },
 
-  // ---- Entrées & salades
-  { categorie: "Entrées & salades", nom: "Brik à l'œuf", prix: 4, description: "Feuille de malsouka croustillante, œuf, thon, persil.", tags: ["populaire"] },
-  { categorie: "Entrées & salades", nom: "Chorba", prix: 6, description: "Soupe tunisienne à l'agneau et frik." },
-  { categorie: "Entrées & salades", nom: "Salade tunisienne", prix: 7, description: "Tomate, concombre, oignon, thon, œuf, olives." },
-  { categorie: "Entrées & salades", nom: "Salade méchouia", prix: 7.5, description: "Poivrons et tomates grillés, thon, œuf.", tags: ["epice"] },
-  { categorie: "Entrées & salades", nom: "Salade niçoise", prix: 12, description: "Thon, œuf, pomme de terre, haricots verts, olives." },
-  { categorie: "Entrées & salades", nom: "Salade César", prix: 14, description: "Poulet grillé, croûtons, parmesan, sauce César." },
+  { id: "burger", modele: "models/burger.glb", photo: "images/burger.webp", credit: "",
+    cat: "burgers", prix: 16, tags: ["populaire"],
+    fr: ["Burger maison & frites", "Pain brioché, steak haché, salade, servi avec frites fraîches."],
+    ar: ["برغر الدار مع فريت", "خبز بريوش، لحم مفروم، خس، يُقدَّم مع فريت طازجة."],
+    en: ["House burger & fries", "Brioche bun, beef patty, lettuce, served with fresh fries."] },
+  { cat: "burgers", prix: 15, fr: ["Cheeseburger", "Steak haché, cheddar, cornichons, sauce maison. Frites."], ar: ["تشيز برغر", "لحم مفروم، شيدر، خيار مخلّل، صلصة الدار. فريت."], en: ["Cheeseburger", "Beef patty, cheddar, pickles, house sauce. Fries."] },
+  { cat: "burgers", prix: 14, fr: ["Chicken burger", "Poulet croustillant, salade, sauce blanche. Frites."], ar: ["تشيكن برغر", "دجاج مقرمش، خس، صلصة بيضاء. فريت."], en: ["Chicken burger", "Crispy chicken, lettuce, white sauce. Fries."] },
+  { cat: "burgers", prix: 19, fr: ["Burger gourmand", "Steak haché, bacon de bœuf, œuf, cheddar. Frites."], ar: ["برغر غورمون", "لحم مفروم، بيكون بقري، بيض، شيدر. فريت."], en: ["Gourmet burger", "Beef patty, beef bacon, egg, cheddar. Fries."] },
+  { cat: "burgers", prix: 21, fr: ["Double burger", "Deux steaks, double cheddar, oignons caramélisés. Frites."], ar: ["دبل برغر", "قطعتا لحم، شيدر مضاعف، بصل مكرمل. فريت."], en: ["Double burger", "Two patties, double cheddar, caramelised onions. Fries."] },
 
-  // ---- Pizzas
-  { id: "pizza", categorie: "Pizzas", nom: "Pizza bresaola & roquette", prix: 18, description: "Sauce tomate, mozzarella, viande de bœuf séchée, roquette fraîche.",
-    modele: "models/pizza.glb", photo: "images/pizza.webp", tags: ["nouveau"], credit: "" },
-  { categorie: "Pizzas", nom: "Margherita", prix: 13, description: "Sauce tomate, mozzarella, basilic.", tags: ["vege"] },
-  { categorie: "Pizzas", nom: "Neptune", prix: 15, description: "Thon, olives, oignons, mozzarella.", tags: ["populaire"] },
-  { categorie: "Pizzas", nom: "Végétarienne", prix: 14, description: "Poivrons, champignons, olives, oignons.", tags: ["vege"] },
-  { categorie: "Pizzas", nom: "Poulet", prix: 16, description: "Poulet mariné, poivrons, champignons, mozzarella." },
-  { categorie: "Pizzas", nom: "Quatre fromages", prix: 18, description: "Mozzarella, emmental, gorgonzola, parmesan." },
-  { categorie: "Pizzas", nom: "Merguez & harissa", prix: 17, description: "Merguez, poivrons, œuf, harissa maison.", tags: ["epice"] },
+  { cat: "sandwichs", prix: 8.5, tags: ["populaire"], fr: ["Makloub poulet", "Poulet grillé, frites, fromage, harissa."], ar: ["مقلوب دجاج", "دجاج مشوي، فريت، جبن، هريسة."], en: ["Chicken makloub", "Folded flatbread: grilled chicken, fries, cheese, harissa."] },
+  { cat: "sandwichs", prix: 9.5, fr: ["Makloub escalope", "Escalope panée, fromage, sauce au choix."], ar: ["مقلوب إسكالوب", "إسكالوب بانيه، جبن، صلصة حسب الاختيار."], en: ["Escalope makloub", "Breaded chicken cutlet, cheese, sauce of your choice."] },
+  { cat: "sandwichs", prix: 7.5, fr: ["Makloub thon", "Thon, œuf, olives, frites, harissa."], ar: ["مقلوب تن", "تن، بيض، زيتون، فريت، هريسة."], en: ["Tuna makloub", "Tuna, egg, olives, fries, harissa."] },
+  { cat: "sandwichs", prix: [["M", 11], ["L", 14]],
+    fr: ["Tacos", "Galette, frites, sauce fromagère.", "Poulet · Viande hachée · Escalope · Mixte"],
+    ar: ["تاكوس", "رقاقة، فريت، صلصة الجبن.", "دجاج · لحم مفروم · إسكالوب · مشكّل"],
+    en: ["Tacos", "Wrap, fries, cheese sauce.", "Chicken · Minced beef · Escalope · Mixed"] },
+  { cat: "sandwichs", prix: 9, fr: ["Libanais", "Pain libanais, poulet ou viande hachée, crudités."], ar: ["لبناني", "خبز لبناني، دجاج أو لحم مفروم، خضر."], en: ["Lebanese wrap", "Lebanese bread, chicken or minced beef, vegetables."] },
+  { cat: "sandwichs", prix: 8,
+    fr: ["Panini", "Pain panini grillé, fromage fondu.", "Thon · Jambon de dinde · Poulet"],
+    ar: ["بانيني", "خبز بانيني محمّص، جبن ذائب.", "تن · جمبون ديك رومي · دجاج"],
+    en: ["Panini", "Grilled panini bread, melted cheese.", "Tuna · Turkey ham · Chicken"] },
+  { cat: "sandwichs", prix: 7, fr: ["Chapati", "Galette garnie, œuf, fromage, frites."], ar: ["شباتي", "رقاقة محشوّة، بيض، جبن، فريت."], en: ["Chapati", "Stuffed flatbread, egg, cheese, fries."] },
 
-  // ---- Burgers
-  { id: "burger", categorie: "Burgers", nom: "Burger maison & frites", prix: 16, description: "Pain brioché, steak haché, salade, servi avec frites fraîches.",
-    modele: "models/burger.glb", photo: "images/burger.webp", tags: ["populaire"], credit: "" },
-  { categorie: "Burgers", nom: "Cheeseburger", prix: 15, description: "Steak haché, cheddar, cornichons, sauce maison. Frites." },
-  { categorie: "Burgers", nom: "Chicken burger", prix: 14, description: "Poulet croustillant, salade, sauce blanche. Frites." },
-  { categorie: "Burgers", nom: "Double burger", prix: 21, description: "Deux steaks, double cheddar, oignons caramélisés. Frites." },
+  { cat: "pates", prix: 16, fr: ["Spaghetti bolognaise", "Sauce tomate à la viande hachée, parmesan."], ar: ["سباغيتي بولونيز", "صلصة طماطم باللحم المفروم، بارميزان."], en: ["Spaghetti bolognese", "Tomato and minced beef sauce, parmesan."] },
+  { cat: "pates", prix: 17, fr: ["Spaghetti carbonara", "Crème, dinde fumée, champignons, parmesan."], ar: ["سباغيتي كاربونارا", "كريمة، ديك رومي مدخّن، فقاع، بارميزان."], en: ["Spaghetti carbonara", "Cream, smoked turkey, mushrooms, parmesan."] },
+  { cat: "pates", prix: 18, fr: ["Penne quatre fromages", "Sauce crémeuse aux quatre fromages."], ar: ["بيني أربعة أجبان", "صلصة كريمية بأربعة أنواع من الجبن."], en: ["Four cheese penne", "Creamy four-cheese sauce."] },
+  { cat: "pates", prix: 28, tags: ["populaire"], fr: ["Spaghetti fruits de mer", "Crevettes, calamars, moules, sauce tomate."], ar: ["سباغيتي ثمار البحر", "قمبري، كلمار، بلح البحر، صلصة طماطم."], en: ["Seafood spaghetti", "Shrimp, squid, mussels, tomato sauce."] },
+  { cat: "pates", prix: 19, fr: ["Lasagnes", "Viande hachée, béchamel, gratinées au four."], ar: ["لازانيا", "لحم مفروم، بشاميل، مُحمّرة في الفرن."], en: ["Lasagne", "Minced beef, béchamel, oven-baked."] },
 
-  // ---- Sandwichs
-  { categorie: "Sandwichs", nom: "Makloub poulet", prix: 8.5, description: "Pain makloub, poulet grillé, frites, harissa, fromage.", tags: ["populaire"] },
-  { categorie: "Sandwichs", nom: "Makloub thon", prix: 7.5, description: "Thon, œuf, olives, frites, harissa." },
-  { categorie: "Sandwichs", nom: "Libanais", prix: 9, description: "Pain libanais, poulet ou viande hachée, crudités." },
-  { categorie: "Sandwichs", nom: "Tacos", prix: 11, description: "Galette, frites, sauce fromagère.", options: "Poulet · Viande hachée · Mixte" },
-  { categorie: "Sandwichs", nom: "Panini", prix: 8, description: "Pain panini grillé, fromage fondu.", options: "Thon · Jambon de dinde · Poulet" },
-  { categorie: "Sandwichs", nom: "Chapati", prix: 7, description: "Galette garnie, œuf, fromage, frites." },
+  { cat: "viandes", prix: 18, fr: ["Escalope panée", "Escalope de poulet, frites, salade."], ar: ["إسكالوب بانيه", "إسكالوب دجاج، فريت، سلطة."], en: ["Breaded escalope", "Chicken cutlet, fries, salad."] },
+  { cat: "viandes", prix: 17, fr: ["Escalope grillée", "Poulet grillé, riz ou frites, légumes."], ar: ["إسكالوب مشوي", "دجاج مشوي، رز أو فريت، خضر."], en: ["Grilled escalope", "Grilled chicken, rice or fries, vegetables."] },
+  { cat: "viandes", prix: 20, fr: ["Cordon bleu", "Poulet farci au fromage et à la dinde fumée, frites."], ar: ["كوردون بلو", "دجاج محشو بالجبن والديك الرومي المدخّن، فريت."], en: ["Cordon bleu", "Chicken stuffed with cheese and smoked turkey, fries."] },
+  { cat: "viandes", prix: 19, fr: ["Brochettes de poulet", "Trois brochettes, riz, salade méchouia."], ar: ["بروشات دجاج", "ثلاث بروشات، رز، سلطة مشوية."], en: ["Chicken skewers", "Three skewers, rice, mechouia salad."] },
+  { cat: "viandes", prix: 32, fr: ["Grillade mixte", "Côtelettes d'agneau, merguez, brochette, frites, salade."], ar: ["مشوي مشكّل", "كستلاتة علوش، مرقاز، بروشات، فريت، سلطة."], en: ["Mixed grill", "Lamb chops, merguez, skewer, fries, salad."] },
 
-  // ---- Plats
-  { categorie: "Plats", nom: "Escalope panée", prix: 18, description: "Escalope de poulet, frites, salade." },
-  { categorie: "Plats", nom: "Escalope grillée", prix: 17, description: "Poulet grillé, riz ou frites, légumes." },
-  { categorie: "Plats", nom: "Ojja merguez", prix: 13, description: "Sauce tomate pimentée, œufs, merguez.", tags: ["epice"] },
-  { categorie: "Plats", nom: "Spaghetti bolognaise", prix: 16, description: "Sauce tomate à la viande hachée, parmesan." },
-  { categorie: "Plats", nom: "Spaghetti fruits de mer", prix: 28, description: "Crevettes, calamars, moules, sauce tomate." },
-  { categorie: "Plats", nom: "Lasagnes", prix: 19, description: "Viande hachée, béchamel, gratinées au four." },
-  { categorie: "Plats", nom: "Grillade mixte", prix: 32, description: "Côtelettes d'agneau, merguez, brochette, frites, salade." },
-  { categorie: "Plats", nom: "Couscous agneau", prix: 22, description: "Le vendredi. Légumes de saison et sauce rouge.", tags: ["populaire"] },
+  { cat: "poissons", prix: 30, fr: ["Poisson du jour grillé", "Selon arrivage, salade méchouia et frites."], ar: ["حوت اليوم مشوي", "حسب السوق، سلطة مشوية وفريت."], en: ["Grilled fish of the day", "Market catch, mechouia salad and fries."] },
+  { cat: "poissons", prix: 34, fr: ["Crevettes à l'ail", "Crevettes sautées, ail et persil, riz."], ar: ["قمبري بالثوم", "قمبري مقلي بالثوم والمعدنوس، رز."], en: ["Garlic shrimp", "Sautéed shrimp, garlic and parsley, rice."] },
 
-  // ---- Desserts
-  { categorie: "Desserts", nom: "Fondant au chocolat", prix: 12.5, description: "Cœur coulant, crème fouettée, fruits rouges." },
-  { categorie: "Desserts", nom: "Cheesecake", prix: 11, description: "Base biscuitée, crème vanille, coulis maison." },
-  { categorie: "Desserts", nom: "Tiramisu", prix: 10, description: "Mascarpone, biscuits imbibés de café, cacao." },
-  { categorie: "Desserts", nom: "Crêpe sucrée", prix: 8, description: "Crêpe fine faite minute.", options: "Chocolat · Miel & amandes · Banane-chocolat" },
-  { categorie: "Desserts", nom: "Gaufre", prix: 8, description: "Chocolat, chantilly ou sucre glace." },
-  { categorie: "Desserts", nom: "Salade de fruits", prix: 7, description: "Fruits de saison frais." },
-  { categorie: "Desserts", nom: "Glace", prix: [["2 boules", 6], ["3 boules", 8]], description: "Parfums du jour." }
+  { cat: "tunisien", prix: 22, tags: ["populaire"], fr: ["Couscous agneau", "Le vendredi. Légumes de saison, sauce rouge."], ar: ["كسكسي بالعلوش", "يوم الجمعة. خضر الموسم، مرقة حمراء."], en: ["Lamb couscous", "Fridays. Seasonal vegetables, red sauce."] },
+  { cat: "tunisien", prix: 13, tags: ["epice"], fr: ["Ojja merguez", "Sauce tomate pimentée, œufs, merguez."], ar: ["عجّة مرقاز", "صلصة طماطم حارّة، بيض، مرقاز."], en: ["Merguez ojja", "Spicy tomato sauce, eggs, merguez."] },
+  { cat: "tunisien", prix: 8, tags: ["epice"], fr: ["Kafteji", "Légumes frits hachés, œuf, harissa."], ar: ["كفتاجي", "خضر مقلية مفرومة، بيض، هريسة."], en: ["Kafteji", "Chopped fried vegetables, egg, harissa."] },
+
+  { cat: "accomp", prix: [["portion", 3.5], ["grande", 5]], fr: ["Frites maison", "Pommes de terre fraîches, coupées sur place."], ar: ["فريت الدار", "بطاطا طازجة تُقطَّع في المحل."], en: ["Homemade fries", "Fresh potatoes, cut on site."] },
+  { cat: "accomp", prix: 3.5, fr: ["Riz", "Riz au beurre."], ar: ["رز", "رز بالزبدة."], en: ["Rice", "Buttered rice."] },
+  { cat: "accomp", prix: 4.5, tags: ["vege"], fr: ["Légumes sautés", "Légumes de saison."], ar: ["خضر مقلية", "خضر الموسم."], en: ["Sautéed vegetables", "Seasonal vegetables."] },
+  { cat: "accomp", prix: 4, fr: ["Salade verte", "Laitue, tomate, sauce maison."], ar: ["سلطة خضراء", "خس، طماطم، صلصة الدار."], en: ["Green salad", "Lettuce, tomato, house dressing."] },
+
+  { cat: "enfant", prix: 12,
+    fr: ["Menu enfant", "Mini burger ou 4 nuggets, frites, jus et une boule de glace.", "Mini burger · Nuggets"],
+    ar: ["منيو الأطفال", "ميني برغر أو 4 ناغتس، فريت، عصير وكرة مثلجات.", "ميني برغر · ناغتس"],
+    en: ["Kids menu", "Mini burger or 4 nuggets, fries, juice and a scoop of ice cream.", "Mini burger · Nuggets"] },
+
+  // ===================== DESSERTS =====================
+  { cat: "gateaux", prix: 12.5, tags: ["populaire"], fr: ["Fondant au chocolat", "Cœur coulant, crème fouettée, fruits rouges."], ar: ["فوندان بالشكلاطة", "قلب ذائب، كريمة مخفوقة، غلال حمراء."], en: ["Chocolate fondant", "Molten centre, whipped cream, red berries."] },
+  { cat: "gateaux", prix: 11, fr: ["Cheesecake", "Base biscuitée, crème vanille, coulis de fruits rouges."], ar: ["تشيز كيك", "قاعدة بسكويت، كريمة الفانيليا، صلصة الغلال الحمراء."], en: ["Cheesecake", "Biscuit base, vanilla cream, red berry coulis."] },
+  { cat: "gateaux", prix: 10, fr: ["Tiramisu", "Mascarpone, biscuits imbibés de café, cacao."], ar: ["تيراميسو", "ماسكاربوني، بسكويت مبلّل بالقهوة، كاكاو."], en: ["Tiramisu", "Mascarpone, coffee-soaked biscuits, cocoa."] },
+  { cat: "gateaux", prix: 9, fr: ["Brownie", "Chocolat et noix, servi tiède avec une boule vanille."], ar: ["براوني", "شكلاطة وجوز، يُقدَّم دافئًا مع كرة فانيليا."], en: ["Brownie", "Chocolate and walnuts, served warm with vanilla ice cream."] },
+  { cat: "gateaux", prix: 9, fr: ["Pâtisseries tunisiennes", "Makroudh, baklawa, kaak warka."], ar: ["حلويات تونسية", "مقروض، بقلاوة، كعك ورقة."], en: ["Tunisian pastries", "Makroudh, baklava, kaak warka."] },
+  { cat: "gateaux", prix: 7, fr: ["Salade de fruits", "Fruits de saison frais."], ar: ["سلطة غلال", "غلال الموسم طازجة."], en: ["Fruit salad", "Fresh seasonal fruit."] },
+
+  { cat: "crepes", prix: 7, fr: ["Crêpe chocolat", "Crêpe fine, chocolat fondu."], ar: ["كريب بالشكلاطة", "كريب رقيقة، شكلاطة ذائبة."], en: ["Chocolate crêpe", "Thin crêpe, melted chocolate."] },
+  { cat: "crepes", prix: 9, tags: ["populaire"], fr: ["Crêpe banane-chocolat", "Banane, chocolat, chantilly."], ar: ["كريب موز وشكلاطة", "موز، شكلاطة، شانتي."], en: ["Banana-chocolate crêpe", "Banana, chocolate, whipped cream."] },
+  { cat: "crepes", prix: 9, fr: ["Crêpe miel & amandes", "Miel, amandes grillées."], ar: ["كريب بالعسل واللوز", "عسل، لوز محمّص."], en: ["Honey & almond crêpe", "Honey, toasted almonds."] },
+  { cat: "crepes", prix: 8,
+    fr: ["Gaufre", "Croustillante et moelleuse.", "Chocolat · Chantilly · Sucre glace"],
+    ar: ["غوفر", "مقرمشة من الخارج وطريّة من الداخل.", "شكلاطة · شانتي · سكر ناعم"],
+    en: ["Waffle", "Crisp outside, soft inside.", "Chocolate · Whipped cream · Icing sugar"] },
+  { cat: "crepes", prix: 10, fr: ["Pancakes", "Trois pancakes, sirop d'érable ou chocolat, fruits."], ar: ["بانكيك", "ثلاث قطع، شراب القيقب أو شكلاطة، غلال."], en: ["Pancakes", "Three pancakes, maple syrup or chocolate, fruit."] },
+
+  { cat: "glaces", prix: [["b2", 6], ["b3", 8]], fr: ["Glace", "Parfums du jour."], ar: ["مثلجات", "نكهات اليوم."], en: ["Ice cream", "Flavours of the day."] },
+  { cat: "glaces", prix: 12,
+    fr: ["Coupe glacée", "Trois boules, chantilly, coulis, biscuits.", "Chocolat · Fraise · Caramel"],
+    ar: ["كأس مثلجات", "ثلاث كرات، شانتي، صلصة، بسكويت.", "شكلاطة · فراولة · كراميل"],
+    en: ["Ice cream sundae", "Three scoops, whipped cream, sauce, biscuits.", "Chocolate · Strawberry · Caramel"] },
+
+  // ===================== BOISSONS =====================
+  { cat: "chaudes", prix: 2.2, fr: ["Express"], ar: ["إكسبريس"], en: ["Espresso"] },
+  { cat: "chaudes", prix: 2.5, fr: ["Capucin", "Express avec une touche de lait."], ar: ["كابوسان", "إكسبريس مع قليل من الحليب."], en: ["Capucin", "Espresso with a dash of milk."] },
+  { cat: "chaudes", prix: 2.8, tags: ["populaire"], fr: ["Direct", "Café au lait servi en verre."], ar: ["ديراكت", "قهوة بالحليب في كأس."], en: ["Direct", "Coffee with milk, served in a glass."] },
+  { cat: "chaudes", prix: 3.5, fr: ["Café crème"], ar: ["كافي كريم"], en: ["Café crème"] },
+  { cat: "chaudes", prix: 3.5, fr: ["Américain"], ar: ["أمريكانو"], en: ["Americano"] },
+  { cat: "chaudes", prix: 3, fr: ["Café turc"], ar: ["قهوة عربي"], en: ["Turkish coffee"] },
+  { cat: "chaudes", prix: 5, fr: ["Cappuccino"], ar: ["كابوتشينو"], en: ["Cappuccino"] },
+  { cat: "chaudes", prix: 6, fr: ["Latte macchiato", "", "Nature · Caramel · Vanille · Noisette"], ar: ["لاتيه ماكياتو", "", "عادي · كراميل · فانيليا · بندق"], en: ["Latte macchiato", "", "Plain · Caramel · Vanilla · Hazelnut"] },
+  { cat: "chaudes", prix: 2, fr: ["Thé à la menthe"], ar: ["تاي بالنعناع"], en: ["Mint tea"] },
+  { cat: "chaudes", prix: 6, tags: ["populaire"], fr: ["Thé aux pignons"], ar: ["تاي بالصنوبر"], en: ["Mint tea with pine nuts"] },
+  { cat: "chaudes", prix: 5.5, fr: ["Chocolat chaud"], ar: ["شكلاطة ساخنة"], en: ["Hot chocolate"] },
+
+  { cat: "jus", prix: 4.5, tags: ["populaire"], fr: ["Citronnade maison"], ar: ["سيتروناد الدار"], en: ["Homemade lemonade"] },
+  { cat: "jus", prix: 5.5, fr: ["Jus d'orange pressé"], ar: ["عصير برتقال طبيعي"], en: ["Fresh orange juice"] },
+  { cat: "jus", prix: 6.5, fr: ["Jus de fraise"], ar: ["عصير فراولة"], en: ["Strawberry juice"] },
+  { cat: "jus", prix: 7.5, fr: ["Cocktail de fruits"], ar: ["كوكتيل غلال"], en: ["Fruit cocktail"] },
+  { cat: "jus", prix: 9, tags: ["nouveau"], fr: ["Smoothie", "", "Mangue-passion · Fruits rouges · Banane-dattes"], ar: ["سموذي", "", "مانغو وماراكويا · غلال حمراء · موز وتمر"], en: ["Smoothie", "", "Mango-passion · Red berries · Banana-date"] },
+  { cat: "jus", prix: 8.5, fr: ["Milkshake", "", "Vanille · Chocolat · Fraise · Biscuit"], ar: ["ميلك شيك", "", "فانيليا · شكلاطة · فراولة · بسكويت"], en: ["Milkshake", "", "Vanilla · Chocolate · Strawberry · Biscuit"] },
+  { cat: "jus", prix: 8, fr: ["Mojito sans alcool", "", "Classique · Fraise · Passion"], ar: ["موهيتو بدون كحول", "", "كلاسيك · فراولة · ماراكويا"], en: ["Virgin mojito", "", "Classic · Strawberry · Passion fruit"] },
+
+  { cat: "fraiches", prix: 7, fr: ["Ice coffee", "", "Nature · Caramel · Vanille"], ar: ["آيس كوفي", "", "عادي · كراميل · فانيليا"], en: ["Iced coffee", "", "Plain · Caramel · Vanilla"] },
+  { cat: "fraiches", prix: 8, fr: ["Frappé"], ar: ["فرابيه"], en: ["Frappé"] },
+  { cat: "fraiches", prix: 3.5, fr: ["Soda (canette 33 cl)"], ar: ["مشروب غازي (علبة 33 صل)"], en: ["Soft drink (33 cl can)"] },
+  { cat: "fraiches", prix: [["cl50", 1.5], ["l1", 2.5]], fr: ["Eau minérale"], ar: ["ماء معدني"], en: ["Still water"] },
+  { cat: "fraiches", prix: 3, fr: ["Eau gazeuse (50 cl)"], ar: ["ماء غازي (50 صل)"], en: ["Sparkling water (50 cl)"] }
 ];
 
 /* =====================================================================
-   3) LE CODE — pas besoin de toucher ci-dessous
+   4) TEXTES DE L'INTERFACE
+   ===================================================================== */
+const UI = {
+  fr: { surtitre: "Menu en 3D", titre: "Notre carte",
+        intro: "Nos plats signature sont en 3D : posez-les sur votre table avant de commander.",
+        vitrine: "À voir en 3D", glissez: "Glissez →", etape1: "Touchez", etape2: "Tournez en 3D", etape3: "Sur votre table",
+        recherche: "Rechercher : pizza, crêpe, mojito…", vide: "Aucun résultat. Essayez un autre mot.",
+        voir3d: "Voir en 3D", surTable: "Voir sur ma table", des: "dès", devise: "DT", chargement: "Chargement de la 3D…",
+        noteAR: "Faites tourner le plat avec le doigt. Appuyez sur « Voir sur ma table », puis visez la table avec la caméra.",
+        noteSansAR: "La réalité augmentée n'est pas disponible sur ce téléphone ou ce navigateur. Vous pouvez quand même tourner et zoomer le plat avec le doigt.",
+        noteEchec: "Impossible de lancer la réalité augmentée. Ouvrez ce lien dans Chrome (Android) ou Safari (iPhone), pas dans Facebook ou Instagram.",
+        mentions: "Prix en dinars tunisiens (DT), taxes comprises.", credits: "Modèles 3D", pied: "Menu 3D · Réalité augmentée",
+        tags: { populaire: "★ Populaire", nouveau: "Nouveau", epice: "Épicé", vege: "Végé" },
+        choix: n => n + " choix", fermer: "Fermer" },
+  ar: { surtitre: "منيو ثلاثي الأبعاد", titre: "قائمتنا",
+        intro: "أطباقنا المميّزة متوفّرة بالأبعاد الثلاثية: ضعها على طاولتك قبل أن تطلب.",
+        vitrine: "شاهدها بالأبعاد الثلاثية", glissez: "← اسحب", etape1: "المس الطبق", etape2: "أدِره", etape3: "ضعه على الطاولة",
+        recherche: "ابحث: بيتزا، كريب، موهيتو…", vide: "لا توجد نتائج. جرّب كلمة أخرى.",
+        voir3d: "شاهد 3D", surTable: "ضعه على طاولتي", des: "من", devise: "د.ت", chargement: "جارٍ تحميل الطبق ثلاثي الأبعاد…",
+        noteAR: "أدِر الطبق بإصبعك. اضغط على «ضعه على طاولتي» ثم وجّه الكاميرا نحو الطاولة.",
+        noteSansAR: "الواقع المعزّز غير متوفّر على هذا الهاتف أو المتصفّح. يمكنك مع ذلك تدوير الطبق وتكبيره بإصبعك.",
+        noteEchec: "تعذّر تشغيل الواقع المعزّز. افتح الرابط في Chrome (أندرويد) أو Safari (آيفون)، وليس داخل فيسبوك أو إنستغرام.",
+        mentions: "الأسعار بالدينار التونسي (د.ت)، شاملة الأداءات.", credits: "النماذج ثلاثية الأبعاد", pied: "منيو ثلاثي الأبعاد · واقع معزّز",
+        tags: { populaire: "★ الأكثر طلبًا", nouveau: "جديد", epice: "حارّ", vege: "نباتي" },
+        choix: n => n === 1 ? "اختيار واحد" : n === 2 ? "اختياران" : n <= 10 ? n + " اختيارات" : n + " اختيارًا", fermer: "إغلاق" },
+  en: { surtitre: "3D menu", titre: "Our menu",
+        intro: "Our signature dishes are in 3D: place them on your table before you order.",
+        vitrine: "See it in 3D", glissez: "Swipe →", etape1: "Tap a dish", etape2: "Turn it in 3D", etape3: "On your table",
+        recherche: "Search: pizza, crêpe, mojito…", vide: "No results. Try another word.",
+        voir3d: "View in 3D", surTable: "See it on my table", des: "from", devise: "DT", chargement: "Loading 3D…",
+        noteAR: "Turn the dish with your finger. Tap “See it on my table”, then point the camera at the table.",
+        noteSansAR: "Augmented reality isn't available on this phone or browser. You can still turn and zoom the dish with your finger.",
+        noteEchec: "Augmented reality couldn't start. Open this link in Chrome (Android) or Safari (iPhone), not inside Facebook or Instagram.",
+        mentions: "Prices in Tunisian dinars (DT), taxes included.", credits: "3D models", pied: "3D menu · Augmented reality",
+        tags: { populaire: "★ Popular", nouveau: "New", epice: "Spicy", vege: "Veggie" },
+        choix: n => n + (n === 1 ? " item" : " items"), fermer: "Close" }
+};
+
+/* =====================================================================
+   5) LE CODE — pas besoin de toucher ci-dessous
    ===================================================================== */
 const $ = (id) => document.getElementById(id);
-const fmt = (p) => p.toFixed(3).replace(".", ",");
-const slug = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const norm = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-const NOMS_TAGS = { populaire: "★ Populaire", nouveau: "Nouveau", epice: "Épicé", vege: "Végé" };
+const LANGUES = ["fr", "ar", "en"];
 const ICONE_3D = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>';
+const ICONES = {
+  matin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 0 1 10 0"/><path d="M12 6v3M4.9 10.9l2.1 2.1M19.1 10.9 17 13M2 18h2M20 18h2M3 22h18"/></svg>',
+  entree: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M7 20h10"/><path d="M9 7c0-1.5 1-2 1-3.5M13 7c0-1.5 1-2 1-3.5"/></svg>',
+  plat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v7a2 2 0 0 0 4 0V2M8 11v11"/><path d="M18 2c-2 1.5-3 4-3 7.5h3V22"/></svg>',
+  dessert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h16l-1.8 8.2a1 1 0 0 1-1 .8H6.8a1 1 0 0 1-1-.8z"/><path d="M4.5 13a7.5 6 0 0 1 15 0"/><path d="M12 3.5v3"/><circle cx="12" cy="3" r="1"/></svg>',
+  boisson: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 2.5c-.6.8-.6 1.7 0 2.5M12 2.5c-.6.8-.6 1.7 0 2.5"/><path d="M3 22h15"/></svg>'
+};
 
-PLATS.forEach(p => { if (!p.id) p.id = slug(p.nom); });
+let L = "fr";
+const t = (k) => UI[L][k];
+const tr = (obj) => (obj && (obj[L] || obj.fr)) || "";
+const champ = (p, i) => ((p[L] && p[L][i]) || (p.fr && p.fr[i]) || "");
+const fmt = (n) => n.toFixed(3).replace(".", ",");
+const norm = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u064B-\u0652\u0640]/g, "")
+  .replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
+PLATS.forEach((p, i) => { if (!p.id) p.id = "p" + i; });
 
 function el(tag, cls, text) {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
-  if (text !== undefined) e.textContent = text;
+  if (text !== undefined && text !== null) e.textContent = text;
   return e;
 }
 function prixEl(p) {
   const s = el("span", "prix");
   if (Array.isArray(p.prix)) {
-    s.append(el("span", "des", "dès"), document.createTextNode(fmt(Math.min(...p.prix.map(x => x[1])))));
-  } else {
-    s.textContent = fmt(p.prix);
-  }
-  s.appendChild(el("small", "", CONFIG.devise));
+    s.append(el("span", "des", t("des")), document.createTextNode(fmt(Math.min(...p.prix.map(x => x[1])))));
+  } else s.textContent = fmt(p.prix);
+  s.appendChild(el("small", "", t("devise")));
   return s;
 }
 function nomEl(p) {
-  const n = el("span", "nom", p.nom);
-  (p.tags || []).forEach(t => n.appendChild(el("span", "tag " + t, NOMS_TAGS[t] || t)));
+  const n = el("span", "nom", champ(p, 0));
+  (p.tags || []).forEach(k => n.appendChild(el("span", "tag " + k, t("tags")[k] || k)));
   return n;
 }
 function optionsEl(p) {
   const box = el("div", "options");
-  if (Array.isArray(p.prix)) p.prix.forEach(([lib, val]) => {
-    const o = el("span", "opt", lib); o.appendChild(el("b", "", fmt(val))); box.appendChild(o);
+  if (Array.isArray(p.prix)) p.prix.forEach(([cle, val]) => {
+    const o = el("span", "opt", tr(TAILLES[cle]) || cle); o.appendChild(el("b", "", fmt(val))); box.appendChild(o);
   });
-  if (p.options) p.options.split("·").forEach(t => box.appendChild(el("span", "opt", t.trim())));
+  const opts = champ(p, 2);
+  if (opts) opts.split("·").forEach(x => box.appendChild(el("span", "opt", x.trim())));
   return box.children.length ? box : null;
 }
 
-// En-tête
-if (CONFIG.nomRestaurant) { $("nomResto").textContent = CONFIG.nomRestaurant; $("nomResto").hidden = false; }
-$("titre").textContent = CONFIG.titre;
-$("intro").textContent = CONFIG.intro;
-document.title = (CONFIG.nomRestaurant ? CONFIG.nomRestaurant + " — " : "") + CONFIG.titre;
+/* ---------- Construction de la page (refaite à chaque changement de langue) ---------- */
+let lignes = [], observateur = null;
+function construire() {
+  document.documentElement.lang = L;
+  document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-t]").forEach(e => { e.textContent = t(e.dataset.t); });
+  document.querySelectorAll(".langues button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === L)));
+  $("recherche").placeholder = t("recherche"); $("recherche").value = "";
+  $("fermer").setAttribute("aria-label", t("fermer"));
+  if (CONFIG.nomRestaurant) { $("nomResto").textContent = CONFIG.nomRestaurant; $("nomResto").hidden = false; }
+  document.title = (CONFIG.nomRestaurant ? CONFIG.nomRestaurant + " — " : "") + t("titre");
 
-// Vitrine 3D
-const plats3D = PLATS.filter(p => p.modele);
-if (!plats3D.length) $("vitrine").hidden = true;
-plats3D.forEach(p => {
-  const v = el("button", "vedette");
-  const img = el("div", "vedette-img");
-  if (p.photo) { const i = el("img"); i.src = p.photo; i.alt = p.nom; i.loading = "lazy"; img.appendChild(i); }
-  const past = el("span", "pastille3d"); past.innerHTML = ICONE_3D + "3D"; img.appendChild(past);
-  const txt = el("div", "vedette-txt");
-  const l = el("div", "ligne"); l.append(el("b", "", p.nom), prixEl(p));
-  const cta = el("div", "vedette-cta"); cta.innerHTML = ICONE_3D + "<span>Voir en 3D</span>";
-  txt.append(l, cta);
-  v.append(img, txt);
-  v.addEventListener("click", () => ouvrir(p.id));
-  $("rail").appendChild(v);
-});
-
-// Menu par catégories
-const cats = [...CATEGORIES, ...new Set(PLATS.map(p => p.categorie).filter(c => !CATEGORIES.includes(c)))]
-  .filter(c => PLATS.some(p => p.categorie === c));
-const lignes = [];   // pour la recherche
-cats.forEach(cat => {
-  const a = el("a", "", cat); a.href = "#" + slug(cat); a.dataset.cible = slug(cat);
-  $("categories").appendChild(a);
-
-  const sec = el("section"); sec.id = slug(cat);
-  const tete = el("div", "sec-tete");
-  const liste = PLATS.filter(p => p.categorie === cat).sort((a, b) => (b.modele ? 1 : 0) - (a.modele ? 1 : 0));
-  tete.append(el("h2", "sec", cat), el("span", "compte", liste.length + " choix"));
-  const bloc = el("div", "bloc");
-
-  liste.forEach(p => {
-    let ligne;
-    if (p.modele) {
-      ligne = el("div", "riche");
-      const img = el("div", "img");
-      if (p.photo) { const i = el("img"); i.src = p.photo; i.alt = p.nom; i.loading = "lazy"; img.appendChild(i); }
-      const past = el("span", "pastille3d", "3D"); img.appendChild(past);
-      const corps = el("div", "corps");
-      const b = el("button", "btn3d"); b.innerHTML = ICONE_3D + "<span>Voir en 3D</span>";
-      corps.append(nomEl(p), el("p", "desc", p.description));
-      const o = optionsEl(p); if (o) corps.appendChild(o);
-      const bas = el("div", "riche-bas"); bas.append(prixEl(p), b);
-      corps.appendChild(bas);
-      ligne.append(img, corps);
-      ligne.addEventListener("click", () => ouvrir(p.id));
-    } else {
-      ligne = el("div", "item");
-      const haut = el("div", "haut"); haut.append(nomEl(p), el("span", "points"), prixEl(p));
-      ligne.appendChild(haut);
-      if (p.description) ligne.appendChild(el("p", "desc", p.description));
-      const o = optionsEl(p); if (o) ligne.appendChild(o);
-    }
-    bloc.appendChild(ligne);
-    lignes.push({ ligne, sec, texte: norm([p.nom, p.description, p.options, p.categorie].join(" ")) });
+  // Vitrine 3D
+  const rail = $("rail"); rail.innerHTML = "";
+  const plats3D = PLATS.filter(p => p.modele);
+  $("vitrine").hidden = !plats3D.length;
+  plats3D.forEach(p => {
+    const v = el("button", "vedette"); v.type = "button";
+    const img = el("div", "vedette-img");
+    if (p.photo) { const i = el("img"); i.src = p.photo; i.alt = champ(p, 0); i.decoding = "async"; img.appendChild(i); }
+    const past = el("span", "pastille3d"); past.innerHTML = ICONE_3D + "3D"; img.appendChild(past);
+    const txt = el("div", "vedette-txt");
+    const l = el("div", "ligne"); l.append(el("b", "", champ(p, 0)), prixEl(p));
+    const cta = el("div", "vedette-cta"); cta.innerHTML = ICONE_3D; cta.appendChild(el("span", "", t("voir3d")));
+    txt.append(l, cta); v.append(img, txt);
+    v.addEventListener("click", () => ouvrir(p.id));
+    rail.appendChild(v);
   });
-  sec.append(tete, bloc);
-  $("menu").appendChild(sec);
-});
 
-// Recherche
+  // Familles, catégories, plats
+  const rang = $("famillesRang"), menu = $("menu"), nav = $("categories");
+  rang.innerHTML = ""; menu.innerHTML = ""; nav.innerHTML = ""; lignes = [];
+  GROUPES.forEach(g => {
+    const cats = g.cats.filter(c => PLATS.some(p => p.cat === c));
+    if (!cats.length) return;
+    const gid = "g-" + g.cle;
+    const tuile = el("a", "famille"); tuile.href = "#" + gid;
+    const ic = el("span", "famille-ic"); ic.innerHTML = ICONES[g.icone] || ICONES.plat;
+    tuile.append(ic, el("b", "", tr(g.nom)));
+    rang.appendChild(tuile);
+
+    const gEl = el("div", "groupe"); gEl.id = gid;
+    const gic = el("span", "groupe-ic"); gic.innerHTML = ICONES[g.icone] || ICONES.plat;
+    gEl.append(gic, el("h2", "", tr(g.nom)), el("span", "groupe-trait"));
+    menu.appendChild(gEl);
+    gEl._secs = [];
+
+    cats.forEach(c => {
+      const a = el("a", "", tr(CATS[c])); a.href = "#c-" + c; a.dataset.cible = "c-" + c;
+      nav.appendChild(a);
+      const sec = el("section", "cat" + (g.compact ? " compact" : "")); sec.id = "c-" + c;
+      const liste = PLATS.filter(p => p.cat === c).sort((a, b) => (b.modele ? 1 : 0) - (a.modele ? 1 : 0));
+      if (cats.length > 1 || tr(CATS[c]) !== tr(g.nom)) {
+        const tete = el("div", "sec-tete");
+        tete.append(el("h3", "sec", tr(CATS[c])), el("span", "compte", t("choix")(liste.length)));
+        sec.appendChild(tete);
+      }
+      const bloc = el("div", "bloc");
+      liste.forEach(p => {
+        let ligne;
+        if (p.modele) {
+          ligne = el("div", "riche");
+          const img = el("div", "img");
+          if (p.photo) { const i = el("img"); i.src = p.photo; i.alt = champ(p, 0); i.loading = "lazy"; i.decoding = "async"; img.appendChild(i); }
+          img.appendChild(el("span", "pastille3d", "3D"));
+          const corps = el("div", "corps");
+          corps.appendChild(nomEl(p));
+          if (champ(p, 1)) corps.appendChild(el("p", "desc", champ(p, 1)));
+          const o = optionsEl(p); if (o) corps.appendChild(o);
+          const b = el("button", "btn3d"); b.type = "button"; b.innerHTML = ICONE_3D; b.appendChild(el("span", "", t("voir3d")));
+          const bas = el("div", "riche-bas"); bas.append(prixEl(p), b);
+          corps.appendChild(bas);
+          ligne.append(img, corps);
+          ligne.addEventListener("click", () => ouvrir(p.id));
+        } else {
+          ligne = el("div", "item");
+          const haut = el("div", "haut"); haut.append(nomEl(p), el("span", "points"), prixEl(p));
+          ligne.appendChild(haut);
+          if (champ(p, 1)) ligne.appendChild(el("p", "desc", champ(p, 1)));
+          const o = optionsEl(p); if (o) ligne.appendChild(o);
+        }
+        bloc.appendChild(ligne);
+        const tout = LANGUES.map(x => (p[x] || []).join(" ") + " " + CATS[c][x] + " " + g.nom[x]).join(" ");
+        lignes.push({ ligne, texte: norm(tout) });
+      });
+      sec.appendChild(bloc);
+      menu.appendChild(sec);
+      gEl._secs.push(sec);
+    });
+  });
+
+  // Pied de page
+  const infos = $("infos"); infos.innerHTML = "";
+  (CONFIG.infos || []).forEach(i => { const d = el("div", "info"); d.append(el("span", "", tr(i.titre)), el("p", "", tr(i.texte))); infos.appendChild(d); });
+  const m = $("mentions"); m.innerHTML = "";
+  const credits = PLATS.filter(p => p.credit).map(p => p.credit);
+  [t("mentions"), credits.length ? t("credits") + " : " + credits.join(" · ") : "", t("pied")].filter(Boolean)
+    .forEach((x, i) => { if (i) m.appendChild(el("br")); m.appendChild(document.createTextNode(x)); });
+
+  // Catégorie active pendant le défilement
+  if (observateur) observateur.disconnect();
+  const liens = [...nav.querySelectorAll("a")];
+  observateur = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      liens.forEach(l => l.classList.toggle("actif", l.dataset.cible === e.target.id));
+      const actif = liens.find(l => l.dataset.cible === e.target.id);
+      if (actif) { // fait défiler seulement la barre des catégories, pas la page
+        const a = actif.getBoundingClientRect(), n = nav.getBoundingClientRect();
+        nav.scrollBy({ left: (a.left + a.width / 2) - (n.left + n.width / 2), behavior: "smooth" });
+      }
+    });
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  menu.querySelectorAll("section").forEach(s => observateur.observe(s));
+}
+
+/* ---------- Recherche (dans les 3 langues) ---------- */
 $("recherche").addEventListener("input", e => {
   const q = norm(e.target.value.trim());
   lignes.forEach(l => { l.ligne.style.display = !q || l.texte.includes(q) ? "" : "none"; });
   let total = 0;
   document.querySelectorAll("main section").forEach(s => {
-    const visibles = [...s.querySelectorAll(".item, .riche")].filter(x => x.style.display !== "none").length;
-    s.style.display = visibles ? "" : "none"; total += visibles;
+    const n = [...s.querySelectorAll(".item, .riche")].filter(x => x.style.display !== "none").length;
+    s.style.display = n ? "" : "none"; total += n;
   });
+  document.querySelectorAll("main .groupe").forEach(g => { g.style.display = g._secs.some(s => s.style.display !== "none") ? "" : "none"; });
   $("vide").style.display = total ? "none" : "block";
   $("vitrine").style.display = q ? "none" : "";
+  $("familles").style.display = q ? "none" : "";
 });
 
-// Catégorie active pendant le défilement
-const liens = [...document.querySelectorAll(".cats a")];
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    liens.forEach(l => l.classList.toggle("actif", l.dataset.cible === e.target.id));
-    const actif = liens.find(l => l.dataset.cible === e.target.id);
-    if (actif) actif.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
-  });
-}, { rootMargin: "-40% 0px -55% 0px" });
-document.querySelectorAll("main section").forEach(s => obs.observe(s));
+/* ---------- Langue ---------- */
+function choisirLangue(l, garder) {
+  L = LANGUES.includes(l) ? l : "fr";
+  if (garder) { try { localStorage.setItem("menu-langue", L); } catch (e) {} }
+  construire();
+  if (platOuvert) remplirFiche(platOuvert);
+  const u = new URL(location.href); u.searchParams.set("lang", L); history.replaceState(null, "", u);
+}
+document.querySelectorAll(".langues button").forEach(b => b.addEventListener("click", () => choisirLangue(b.dataset.lang, true)));
 
-// Pied de page
-(CONFIG.infos || []).forEach(i => {
-  const d = el("div", "info"); d.append(el("span", "", i.titre), el("p", "", i.texte)); $("infos").appendChild(d);
-});
-const credits = PLATS.filter(p => p.credit).map(p => p.credit);
-$("mentions").innerHTML = "";
-[CONFIG.mentions, credits.length ? "Modèles 3D : " + credits.join(" · ") : "", "Menu 3D · Réalité augmentée"]
-  .filter(Boolean).forEach((t, i) => { if (i) $("mentions").appendChild(el("br")); $("mentions").appendChild(document.createTextNode(t)); });
-
-// Visionneuse
+/* ---------- Visionneuse 3D (la bibliothèque 3D ne se charge que quand il le faut) ---------- */
 const mv = $("mv");
-const NOTE_AR = "Faites tourner le plat avec le doigt. Appuyez sur « Voir sur ma table », puis visez la table avec la caméra.";
-
+let mvCharge = false, platOuvert = null;
+function chargerMV() {
+  if (mvCharge) return; mvCharge = true;
+  const s = document.createElement("script"); s.type = "module";
+  s.src = "https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js";
+  document.head.appendChild(s);
+}
+function remplirFiche(p) {
+  $("vNom").textContent = champ(p, 0);
+  const pr = prixEl(p); pr.id = "vPrix"; $("vPrix").replaceWith(pr);
+  $("vDesc").textContent = champ(p, 1);
+  $("vNote").textContent = mv.loaded && !mv.canActivateAR ? t("noteSansAR") : t("noteAR");
+}
 function ouvrir(id) {
   const p = PLATS.find(x => x.id === id && x.modele);
   if (!p) return;
-  $("vNom").textContent = p.nom;
-  $("vPrix").replaceWith(Object.assign(prixEl(p), { id: "vPrix" }));
-  $("vDesc").textContent = p.description;
-  $("vNote").textContent = NOTE_AR;
-  $("progression").classList.remove("fini");
-  $("barre").style.width = "0";
-  mv.alt = "Modèle 3D : " + p.nom;
-  mv.src = p.modele;
+  chargerMV();
+  platOuvert = p;
+  remplirFiche(p);
+  $("attente").classList.remove("cache");
+  $("attenteImg").src = p.photo || "";
+  $("progression").classList.remove("fini"); $("barre").style.width = "0";
+  mv.setAttribute("alt", champ(p, 0));
+  mv.setAttribute("src", p.modele);
   $("voile").hidden = false;
   document.body.classList.add("lock");
-  history.replaceState(null, "", "?plat=" + encodeURIComponent(id));
+  const u = new URL(location.href); u.searchParams.set("plat", id); history.replaceState(null, "", u);
 }
 function fermer() {
-  $("voile").hidden = true;
+  $("voile").hidden = true; platOuvert = null;
   document.body.classList.remove("lock");
-  history.replaceState(null, "", location.pathname);
+  const u = new URL(location.href); u.searchParams.delete("plat"); history.replaceState(null, "", u);
 }
 $("fermer").addEventListener("click", fermer);
 $("voile").addEventListener("click", e => { if (e.target === $("voile")) fermer(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") fermer(); });
-
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("voile").hidden) fermer(); });
 mv.addEventListener("progress", e => {
-  const t = e.detail.totalProgress;
-  $("barre").style.width = (t * 100) + "%";
-  if (t >= 1) $("progression").classList.add("fini");
+  const v = e.detail.totalProgress; $("barre").style.width = (v * 100) + "%";
+  if (v >= 1) $("progression").classList.add("fini");
 });
 mv.addEventListener("load", () => {
-  if (!mv.canActivateAR) {
-    $("vNote").textContent = "La réalité augmentée n'est pas disponible sur ce téléphone ou ce navigateur. " +
-      "Vous pouvez quand même tourner et zoomer le plat avec le doigt.";
-  }
+  $("attente").classList.add("cache");
+  if (!mv.canActivateAR) $("vNote").textContent = t("noteSansAR");
 });
-mv.addEventListener("ar-status", e => {
-  if (e.detail.status === "failed") {
-    $("vNote").textContent = "Impossible de lancer la réalité augmentée. Ouvrez ce lien dans Chrome (Android) ou Safari (iPhone), " +
-      "pas dans Facebook ou Instagram.";
-  }
-});
+mv.addEventListener("ar-status", e => { if (e.detail.status === "failed") $("vNote").textContent = t("noteEchec"); });
 
-// Lien direct : https://votre-site/?plat=pizza ouvre directement le plat (QR code par plat)
-const demande = new URLSearchParams(location.search).get("plat");
-if (demande) ouvrir(demande);
+/* ---------- Démarrage ---------- */
+const params = new URLSearchParams(location.search);
+let depart = params.get("lang");
+if (!depart) { try { depart = localStorage.getItem("menu-langue"); } catch (e) {} }
+if (!depart) depart = CONFIG.langueParDefaut !== "auto" ? CONFIG.langueParDefaut : (navigator.language || "fr").slice(0, 2);
+L = LANGUES.includes(depart) ? depart : "fr";
+construire();
+if (params.get("plat")) ouvrir(params.get("plat"));
+// Précharge la 3D quand la page est calme, pour que la première ouverture soit rapide
+const auRepos = window.requestIdleCallback || ((f) => setTimeout(f, 2500));
+window.addEventListener("load", () => auRepos(chargerMV, { timeout: 4000 }));
 </script>
 </body>
 </html>
